@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mi Negocio 24/7 — Controla tu negocio desde cualquier lugar</title>
+<meta name="description" content="Plataforma para pequeños negocios: clientes, ventas, gastos y suscripciones. RD$1,490 al mes.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" onclick="go('landing')">Mi Negocio <span>24/7</span></div>
+  <nav id="topnav">
+    <button class="btn btn-ghost" onclick="go('login')">Iniciar sesión</button>
+    <button class="btn btn-primary" onclick="go('register')">Registrarse</button>
+  </nav>
+  <nav id="topnav-user" class="hidden">
+    <span id="user-chip" class="chip"></span>
+    <button class="btn btn-ghost" onclick="logout()">Cerrar sesión</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ PORTADA ============ -->
+  <section id="view-landing" class="view">
+    <div class="hero">
+      <h1>Mi Negocio 24/7</h1>
+      <p class="tagline">Controla tu negocio desde cualquier lugar.</p>
+      <p class="hero-sub">La plataforma sencilla para pequeños negocios y emprendedores en República Dominicana: tus clientes, tus ventas y tus gastos en un solo lugar, desde el celular.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="go('register')">Crear mi cuenta</button>
+        <button class="btn btn-outline btn-lg" onclick="go('login')">Ya tengo cuenta</button>
+      </div>
+      <div class="price-card">
+        <div class="price-label">Plan mensual</div>
+        <div class="price">RD$<span id="landing-price">1,490</span><small> /mes</small></div>
+        <div class="price-note">Sin cargos ocultos. Cancela cuando quieras.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Beneficios</h2>
+      <div class="grid">
+        <div class="card"><h3>Todo en un solo lugar</h3><p>Clientes, ventas y gastos organizados sin libretas ni hojas sueltas.</p></div>
+        <div class="card"><h3>Desde tu celular</h3><p>Funciona en iPhone, Android, tablet y computadora. Sin instalar nada.</p></div>
+        <div class="card"><h3>Sabe cuánto ganas</h3><p>Tu ganancia del mes se calcula sola: ventas menos gastos.</p></div>
+        <div class="card"><h3>Tus datos son tuyos</h3><p>Cada negocio ve solo sus propios datos. Nadie más puede entrar a tu cuenta.</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Funciones</h2>
+      <div class="grid">
+        <div class="card"><h3>Clientes</h3><p>Registra clientes con nombre y teléfono, búscalos al instante y revisa su historial de compras.</p></div>
+        <div class="card"><h3>Ventas</h3><p>Anota cada venta en segundos y mira cuánto vendiste en el mes.</p></div>
+        <div class="card"><h3>Gastos</h3><p>Controla lo que gastas y no dejes que se te escape el dinero.</p></div>
+        <div class="card"><h3>Suscripción</h3><p>Plan mensual claro, con fecha de vencimiento y estado siempre visible.</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq">
+        <details><summary>¿Cuánto cuesta?</summary><p>RD$1,490 al mes. El pago se confirma por transferencia o efectivo con el propietario, y el pago con tarjeta está en preparación.</p></details>
+        <details><summary>¿Necesito instalar algo?</summary><p>No. Funciona desde el navegador de tu celular o computadora.</p></details>
+        <details><summary>¿Mis datos están seguros?</summary><p>Sí. Tu contraseña se guarda cifrada y cada negocio solo puede ver sus propios datos.</p></details>
+        <details><summary>¿Qué pasa si se vence mi suscripción?</summary><p>Puedes seguir viendo tu información, pero no podrás registrar ventas, gastos ni clientes nuevos hasta renovar.</p></details>
+        <details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí. Tu información queda guardada y puedes volver cuando quieras.</p></details>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Contacto y soporte</h2>
+      <p class="muted">¿Tienes una duda? Escríbenos y te respondemos.</p>
+      <form id="support-form" class="form" onsubmit="sendSupport(event)">
+        <input name="name" placeholder="Tu nombre" required maxlength="120">
+        <input name="email" type="email" placeholder="Tu correo" required maxlength="120">
+        <textarea name="message" placeholder="Tu mensaje" required maxlength="2000" rows="4"></textarea>
+        <button class="btn btn-primary btn-lg" type="submit">Enviar mensaje</button>
+        <p id="support-msg" class="form-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ REGISTRO ============ -->
+  <section id="view-register" class="view hidden">
+    <div class="form-wrap">
+      <h2>Crear mi cuenta</h2>
+      <p class="muted">Empieza con 30 días incluidos. RD$1,490 al mes después.</p>
+      <form class="form" onsubmit="register(event)">
+        <input name="business_name" placeholder="Nombre del negocio" required maxlength="150">
+        <input name="owner_name" placeholder="Tu nombre" required maxlength="120">
+        <input name="email" type="email" placeholder="Correo electrónico" required maxlength="120">
+        <input name="phone" placeholder="Teléfono / WhatsApp" maxlength="30">
+        <input name="password" type="password" placeholder="Contraseña (mínimo 8 caracteres)" required minlength="8">
+        <button class="btn btn-primary btn-lg" type="submit">Crear cuenta</button>
+        <p id="register-msg" class="form-msg"></p>
+      </form>
+      <p class="muted">¿Ya tienes cuenta? <a href="#" onclick="go('login');return false;">Inicia sesión</a></p>
+    </div>
+  </section>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="view-login" class="view hidden">
+    <div class="form-wrap">
+      <h2>Iniciar sesión</h2>
+      <form class="form" onsubmit="login(event)">
+        <input name="email" type="email" placeholder="Correo electrónico" required maxlength="120">
+        <input name="password" type="password" placeholder="Contraseña" required>
+        <button class="btn btn-primary btn-lg" type="submit">Entrar</button>
+        <p id="login-msg" class="form-msg"></p>
+      </form>
+      <p class="muted">¿No tienes cuenta? <a href="#" onclick="go('register');return false;">Regístrate</a></p>
+    </div>
+  </section>
+
+  <!-- ============ PANEL DEL NEGOCIO ============ -->
+  <section id="view-app" class="view hidden">
+    <div id="expired-banner" class="banner hidden">Tu suscripción está vencida. Estás en modo solo lectura: puedes ver tu información, pero no registrar datos nuevos. Renueva tu plan para seguir.</div>
+    <h2 id="app-title">Mi negocio</h2>
+    <p class="muted" id="app-sub"></p>
+    <div class="tabs">
+      <button class="tab active" data-tab="dashboard" onclick="showTab('dashboard')">Resumen</button>
+      <button class="tab" data-tab="clients" onclick="showTab('clients')">Clientes</button>
+      <button class="tab" data-tab="sales" onclick="showTab('sales')">Ventas</button>
+      <button class="tab" data-tab="expenses" onclick="showTab('expenses')">Gastos</button>
+      <button class="tab" data-tab="subscription" onclick="showTab('subscription')">Suscripción</button>
+      <button class="tab" data-tab="profile" onclick="showTab('profile')">Perfil</button>
+      <button class="tab hidden" id="tab-owner" data-tab="owner" onclick="showTab('owner')">Propietario</button>
+    </div>
+
+    <div id="tab-dashboard" class="tabpane">
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Ventas del mes</div><div class="stat-value" id="stat-sales">RD$0</div></div>
+        <div class="stat"><div class="stat-label">Gastos del mes</div><div class="stat-value" id="stat-expenses">RD$0</div></div>
+        <div class="stat highlight"><div class="stat-label">Ganancia del mes</div><div class="stat-value" id="stat-profit">RD$0</div></div>
+        <div class="stat"><div class="stat-label">Clientes</div><div class="stat-value" id="stat-clients">0</div></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Últimas ventas</h3><ul id="recent-sales" class="list"></ul></div>
+        <div class="card"><h3>Últimos gastos</h3><ul id="recent-expenses" class="list"></ul></div>
+      </div>
+    </div>
+
+    <div id="tab-clients" class="tabpane hidden">
+      <input id="client-search" class="search" placeholder="Buscar cliente por nombre, teléfono o correo..." oninput="loadClients()">
+      <form class="form inline" onsubmit="createClient(event)">
+        <input name="name" placeholder="Nombre del cliente" required maxlength="150">
+        <input name="phone" placeholder="Teléfono" maxlength="30">
+        <input name="email" type="email" placeholder="Correo (opcional)" maxlength="120">
+        <input name="notes" placeholder="Notas (opcional)" maxlength="1000">
+        <button class="btn btn-primary" type="submit">Agregar cliente</button>
+      </form>
+      <p id="client-msg" class="form-msg"></p>
+      <div id="client-list" class="list-cards"></div>
+      <div id="client-detail" class="card hidden"></div>
+    </div>
+
+    <div id="tab-sales" class="tabpane hidden">
+      <form class="form inline" onsubmit="createSale(event)">
+        <select name="client_id" id="sale-client"><option value="">Sin cliente</option></select>
+        <input name="description" placeholder="¿Qué vendiste?" required maxlength="200">
+        <input name="amount" type="number" step="0.01" min="0.01" placeholder="Monto RD$" required>
+        <button class="btn btn-primary" type="submit">Registrar venta</button>
+      </form>
+      <p id="sale-msg" class="form-msg"></p>
+      <div id="sale-list" class="list-cards"></div>
+    </div>
+
+    <div id="tab-expenses" class="tabpane hidden">
+      <form class="form inline" onsubmit="createExpense(event)">
+        <input name="description" placeholder="¿En qué gastaste?" required maxlength="200">
+        <input name="amount" type="number" step="0.01" min="0.01" placeholder="Monto RD$" required>
+        <button class="btn btn-primary" type="submit">Registrar gasto</button>
+      </form>
+      <p id="expense-msg" class="form-msg"></p>
+      <div id="expense-list" class="list-cards"></div>
+    </div>
+
+    <div id="tab-subscription" class="tabpane hidden">
+      <div class="card">
+        <h3>Mi suscripción</h3>
+        <p>Plan: <strong id="sub-plan"></strong></p>
+        <p>Precio: <strong id="sub-price"></strong></p>
+        <p>Estado: <strong id="sub-status"></strong></p>
+        <p>Vence: <strong id="sub-ends"></strong></p>
+        <p class="muted">Para renovar, paga por transferencia o efectivo y el propietario confirmará tu pago. El pago con tarjeta está en preparación.</p>
+      </div>
+    </div>
+
+    <div id="tab-profile" class="tabpane hidden">
+      <form class="form" onsubmit="saveProfile(event)">
+        <input name="business_name" id="profile-business" placeholder="Nombre del negocio" required maxlength="150">
+        <input name="owner_name" id="profile-owner" placeholder="Tu nombre" required maxlength="120">
+        <input name="phone" id="profile-phone" placeholder="Teléfono / WhatsApp" maxlength="30">
+        <button class="btn btn-primary btn-lg" type="submit">Guardar cambios</button>
+        <p id="profile-msg" class="form-msg"></p>
+      </form>
+      <div class="card owner-claim">
+        <h3>Reclamar propiedad (fundador)</h3>
+        <p class="muted">Solo el fundador puede reclamar la propiedad de la aplicación, una sola vez, con el código de activación generado por el servidor.</p>
+        <p id="claim-status" class="muted"></p>
+        <button class="btn btn-outline" id="btn-gen-code" onclick="generateCode()">Generar mi código de activación</button>
+        <p id="gen-code-result" class="code-box hidden"></p>
+        <form class="form inline" onsubmit="claimOwner(event)">
+          <input name="code" placeholder="Código de activación" required maxlength="20">
+          <button class="btn btn-primary" type="submit">Reclamar propiedad</button>
+        </form>
+        <p id="claim-msg" class="form-msg"></p>
+      </div>
+    </div>
+
+    <div id="tab-owner" class="tabpane hidden">
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Negocios</div><div class="stat-value" id="own-total">0</div></div>
+        <div class="stat"><div class="stat-label">Cuentas activas</div><div class="stat-value" id="own-active">0</div></div>
+        <div class="stat"><div class="stat-label">Suspendidas</div><div class="stat-value" id="own-suspended">0</div></div>
+        <div class="stat"><div class="stat-label">Suscripciones vencidas</div><div class="stat-value" id="own-expired">0</div></div>
+        <div class="stat highlight"><div class="stat-label">Ingresos confirmados</div><div class="stat-value" id="own-revenue">RD$0</div></div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Precio del plan</h3>
+          <form class="form inline" onsubmit="savePlan(event)">
+            <input name="name" id="plan-name" placeholder="Nombre del plan" required maxlength="60">
+            <input name="price" id="plan-price" type="number" step="0.01" min="0.01" placeholder="Precio RD$" required>
+            <input name="duration_days" id="plan-days" type="number" min="1" placeholder="Días" required>
+            <button class="btn btn-primary" type="submit">Guardar plan</button>
+          </form>
+          <p id="plan-msg" class="form-msg"></p>
+          <p><a href="/api/owner/backup" class="btn btn-outline">Descargar copia de seguridad (JSON)</a></p>
+        </div>
+        <div class="card">
+          <h3>Registrar pago confirmado</h3>
+          <p class="muted">Solo pagos verificados por transferencia o efectivo. El pago con tarjeta está en preparación.</p>
+          <form class="form" onsubmit="recordPayment(event)">
+            <select name="user_id" id="pay-user" required></select>
+            <input name="amount" type="number" step="0.01" min="0.01" placeholder="Monto RD$" required>
+            <select name="method" required>
+              <option value="transferencia">Transferencia</option>
+              <option value="efectivo">Efectivo</option>
+              <option value="otro">Otro</option>
+            </select>
+            <input name="note" placeholder="Nota (opcional)" maxlength="300">
+            <button class="btn btn-primary" type="submit">Confirmar pago y extender 30 días</button>
+          </form>
+          <p id="pay-msg" class="form-msg"></p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Todos los negocios</h3>
+        <div id="owner-users" class="list-cards"></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Pagos confirmados</h3><ul id="owner-payments" class="list"></ul></div>
+        <div class="card"><h3>Mensajes de soporte</h3><ul id="owner-support" class="list"></ul></div>
+      </div>
+      <div class="card"><h3>Registro de acciones administrativas</h3><ul id="owner-audit" class="list"></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Mi Negocio 24/7 · República Dominicana · Precios en pesos dominicanos (RD$)</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
